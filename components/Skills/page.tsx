@@ -158,7 +158,7 @@ export const Skills = () => {
               SKILLS & TECH TOOLKIT
             </h1>
             <p className="text-xs md:text-sm text-zinc-500 dark:text-zinc-400 mt-2 font-mono">
-              Developer Technical Competencies & Mastered Technologies
+              Technologies I&apos;ve Used and Areas I&apos;m Developing
             </p>
           </div>
         </div>
@@ -247,7 +247,7 @@ export const Skills = () => {
                       size={12}
                       className="text-amber-600 dark:text-yellow-300"
                     />
-                    Production Ready
+                    Hands-on Practice
                   </span>
                   <span className="font-mono text-[10px] uppercase font-bold text-zinc-400 dark:text-zinc-600">
                     {categoryItemsCount} of {category.items.length} Active
@@ -278,10 +278,10 @@ export const Skills = () => {
           <div className="flex items-center gap-4 w-full md:w-auto justify-end">
             <div className="text-right font-mono hidden sm:block">
               <span className="text-[10px] text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block">
-                Proficiency Status
+                Stack Summary
               </span>
               <span className="text-sm font-bold text-amber-600 dark:text-yellow-300">
-                100% Full-Stack Competent
+                Project-based experience across web development and AI
               </span>
             </div>
             <button
@@ -307,3 +307,4 @@ export const Skills = () => {
     </section>
   );
 };
+

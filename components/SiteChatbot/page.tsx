@@ -14,7 +14,7 @@ const SUGGESTIONS = [
 
 const GREETING: Msg = {
   role: 'assistant',
-  text: "Hi! I'm Hemanth's AI assistant. Ask me about his projects, skills, experience — or just say hi.",
+  text: "Hi! I'm Hemanth's AI assistant. Ask me about his projects, skills, experience - or just say hi.",
 }
 
 const LIMIT_TEXT = 'Daily free limit reached (20/20). Please come back tomorrow for more questions.'
@@ -36,7 +36,7 @@ export const SiteChatbot = () => {
   const activeSuggest = aiSuggest.length > 0 ? aiSuggest : SUGGESTIONS
   const [dragY, setDragY] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
-  // Ref mirror — touch moves can arrive before React commits state,
+  // Ref mirror - touch moves can arrive before React commits state,
   // so the gesture must never depend on rendered state.
   const dragState = useRef({ dragging: false, startY: 0 })
   const scrollRef = useRef<HTMLDivElement | null>(null)
@@ -50,10 +50,22 @@ export const SiteChatbot = () => {
     try {
       dismissed = sessionStorage.getItem(DISMISS_KEY) === '1'
     } catch {
-      // storage unavailable — still show suggestions
+      // storage unavailable - still show suggestions
     }
     if (dismissed) return
     const show = window.setTimeout(() => setShowSuggest(true), PROACTIVE_DELAY_MS)
+    const hideAfterScroll = () => {
+      if (window.scrollY <= 80) return
+      window.clearTimeout(show)
+      setShowSuggest(false)
+      try {
+        sessionStorage.setItem(DISMISS_KEY, '1')
+      } catch {
+        // ignore
+      }
+      window.removeEventListener('scroll', hideAfterScroll)
+    }
+    window.addEventListener('scroll', hideAfterScroll, { passive: true })
     const rotate = window.setInterval(() => {
       try {
         if (sessionStorage.getItem(DISMISS_KEY) === '1') return
@@ -65,6 +77,7 @@ export const SiteChatbot = () => {
     return () => {
       window.clearTimeout(show)
       window.clearInterval(rotate)
+      window.removeEventListener('scroll', hideAfterScroll)
     }
   }, [])
 
@@ -171,7 +184,7 @@ export const SiteChatbot = () => {
     }
   }
 
-  // ── Mobile sheet: drag the handle down to close (only way to dismiss) ──
+  // �� Mobile sheet: drag the handle down to close (only way to dismiss) ��
   // Window-level listeners + ref state: immune to render races and
   // pointer-capture quirks on small touch screens.
   const onDragStart = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -181,7 +194,7 @@ export const SiteChatbot = () => {
     try {
       e.currentTarget.setPointerCapture(e.pointerId)
     } catch {
-      // capture unsupported — window listeners still track the gesture
+      // capture unsupported - window listeners still track the gesture
     }
   }
 
@@ -307,7 +320,7 @@ export const SiteChatbot = () => {
       <div className="flex-1 min-w-0">
         <p className="text-sm font-black tracking-wide">HEMANTH&apos;S AI</p>
         <p className="text-[11px] font-semibold opacity-70 flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-green-700 animate-pulse" /> Online · replies instantly
+          <span className="h-1.5 w-1.5 rounded-full bg-green-700 animate-pulse" /> Online � replies instantly
         </p>
       </div>
       {closable && (
@@ -360,7 +373,7 @@ export const SiteChatbot = () => {
               onClick={() => openChat(activeSuggest[suggestIdx % activeSuggest.length])}
               className="mt-1.5 block text-left text-[13px] font-semibold leading-snug text-zinc-800 dark:text-zinc-200 hover:text-amber-600 dark:hover:text-yellow-300 transition-colors cursor-pointer"
             >
-              “{activeSuggest[suggestIdx % activeSuggest.length]}”
+              "{activeSuggest[suggestIdx % activeSuggest.length]}"
             </button>
           </div>
         </div>
@@ -389,7 +402,7 @@ export const SiteChatbot = () => {
         </div>
       )}
 
-      {/* Mobile backdrop (tap does NOT close — drag the handle) */}
+      {/* Mobile backdrop (tap does NOT close - drag the handle) */}
       <div
         aria-hidden="true"
         className={`fixed inset-0 z-[70] bg-black/50 transition-opacity duration-300 md:hidden ${
@@ -397,7 +410,7 @@ export const SiteChatbot = () => {
         }`}
       />
 
-      {/* Mobile bottom sheet — drag down to close only */}
+      {/* Mobile bottom sheet - drag down to close only */}
       <div
         role="dialog"
         aria-modal="true"
@@ -426,3 +439,4 @@ export const SiteChatbot = () => {
     </>
   )
 }
+

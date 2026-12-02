@@ -1,9 +1,9 @@
 import { NextRequest } from 'next/server';
 import crypto from 'crypto';
 
-const AUTH_SECRET = process.env.AUTH_SECRET || 'hemanth_super_secret_auth_token_key_2026_jwt_sig';
+const AUTH_SECRET = process.env.AUTH_SECRET || process.env.ADMIN_SECRET;
 const ADMIN_ALLOWED_EMAIL = (process.env.ADMIN_ALLOWED_EMAIL || 'ramasaiahemanth@gmail.com').toLowerCase();
-const ADMIN_SECRET = process.env.ADMIN_SECRET || 'hemanth_admin_2026';
+const ADMIN_SECRET = process.env.ADMIN_SECRET;
 
 export interface AdminUser {
   email: string;
@@ -19,6 +19,9 @@ export function isAllowedEmail(email: string | null | undefined): boolean {
 
 // Generate signed token using HMAC-SHA256
 export function createSessionToken(user: AdminUser): string {
+  if (!AUTH_SECRET) {
+    throw new Error('Set AUTH_SECRET or ADMIN_SECRET before creating admin sessions.');
+  }
   const payload = Buffer.from(JSON.stringify(user)).toString('base64url');
   const signature = crypto
     .createHmac('sha256', AUTH_SECRET)
@@ -29,7 +32,7 @@ export function createSessionToken(user: AdminUser): string {
 
 // Verify signed session token
 export function verifySessionToken(token: string | null | undefined): AdminUser | null {
-  if (!token || !token.includes('.')) return null;
+  if (!AUTH_SECRET || !token || !token.includes('.')) return null;
 
   try {
     const [payload, signature] = token.split('.');
@@ -66,7 +69,7 @@ export function verifySessionToken(token: string | null | undefined): AdminUser 
 export function verifyAdminRequest(request: NextRequest): boolean {
   // 1. Check custom admin key header (backward compatibility)
   const authKey = request.headers.get('x-admin-key');
-  if (authKey && authKey === ADMIN_SECRET) {
+  if (ADMIN_SECRET && authKey && authKey === ADMIN_SECRET) {
     return true;
   }
 
@@ -75,7 +78,7 @@ export function verifyAdminRequest(request: NextRequest): boolean {
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.slice(7).trim();
     if (verifySessionToken(token)) return true;
-    if (token === ADMIN_SECRET) return true;
+    if (ADMIN_SECRET && token === ADMIN_SECRET) return true;
   }
 
   // 3. Check session cookie
@@ -86,3 +89,4 @@ export function verifyAdminRequest(request: NextRequest): boolean {
 
   return false;
 }
+

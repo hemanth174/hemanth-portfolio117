@@ -98,11 +98,11 @@ export const WorkExperience = () => {
                 {/* Header */}
                 <div className="mb-14 border-b border-zinc-200 dark:border-zinc-900 pb-8">
                     <h2 className={`text-4xl md:text-6xl font-black tracking-tight leading-none uppercase font-roboto flex flex-wrap gap-x-4 ${transition}`}>
-                        <span>WORK EXPERIENCE &</span>
-                        <span className="text-zinc-300 dark:text-zinc-800">INTERNSHIPS.</span>
+                        <span>EXPERIENCE &</span>
+                        <span className="text-zinc-300 dark:text-zinc-800">LEADERSHIP.</span>
                     </h2>
                     <p className="text-zinc-500 dark:text-zinc-400 text-xs md:text-sm tracking-wider mt-3 font-sans max-w-2xl leading-relaxed">
-                        Industry internships, engineering roles, and real-world software contributions.
+                        Internships, campus leadership, event coordination, and volunteering.
                     </p>
                 </div>
 
@@ -191,7 +191,7 @@ export const WorkExperience = () => {
 
                                             {exp.proof && (
                                                 <button
-                                                    onClick={() => setActiveProof({ title: `${exp.company} — ${exp.role}`, file: exp.proof! })}
+                                                    onClick={() => setActiveProof({ title: `${exp.company} - ${exp.role}`, file: exp.proof! })}
                                                     className="flex w-full items-center justify-center gap-1.5 rounded border border-amber-600/30 bg-amber-600/10 px-2.5 py-1 text-center text-amber-600 transition-all hover:bg-amber-600 hover:text-white dark:border-[#FFDD00]/30 dark:bg-[#FFDD00]/10 dark:text-[#FFDD00] dark:hover:bg-[#FFDD00] dark:hover:text-black sm:ml-auto sm:w-auto"
                                                 >
                                                     <FileCheck size={12} />
@@ -319,3 +319,4 @@ export const WorkExperience = () => {
         </section>
     )
 }
+

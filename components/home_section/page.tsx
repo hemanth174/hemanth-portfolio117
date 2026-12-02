@@ -36,7 +36,6 @@ export const HomeSection = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState<string>('');
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [heroIntro, setHeroIntro] = useState('Turning ideas into working software.');
     const [dragY, setDragY] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
     const dragStartY = useRef(0);
@@ -141,7 +140,7 @@ export const HomeSection = () => {
         setDragY(0);
     };
 
-    // Cursor spotlight — paints a golden glow + illuminated grid around the pointer.
+    // Cursor spotlight - paints a golden glow + illuminated grid around the pointer.
     // Updates the layer directly via refs (no re-render per mousemove).
     const paintHeroHover = (clientX: number, clientY: number) => {
         const section = sectionRef.current;
@@ -197,7 +196,7 @@ export const HomeSection = () => {
                     </a>
                     
                     <div className="flex items-center gap-2 sm:gap-3">
-                        {/* Desktop nav — hidden on mobile, replaced by the menu button */}
+                        {/* Desktop nav - hidden on mobile, replaced by the menu button */}
                         <nav className="hidden md:flex items-center gap-5 tracking-widest text-sm font-semibold" aria-label="Primary">
                             {navItems.map((item) => {
                                 const isActive = activeSection === item.id;
@@ -223,7 +222,7 @@ export const HomeSection = () => {
                             })}
                         </nav>
 
-                        {/* Premium Theme Toggle Button — circular flash reveal from the button */}
+                        {/* Premium Theme Toggle Button - circular flash reveal from the button */}
                         <button
                             onClick={(e) => toggleThemeWithRipple(e, isDarkTheme, setTheme)}
                             aria-label={hydrated ? (isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode') : 'Switch theme'}
@@ -233,7 +232,7 @@ export const HomeSection = () => {
                             {!hydrated ? <Moon size={15} /> : isDarkTheme ? <Sun size={15} /> : <Moon size={15} />}
                         </button>
 
-                        {/* Mobile menu button — opens the bottom sheet */}
+                        {/* Mobile menu button - opens the bottom sheet */}
                         <button
                             onClick={() => {
                                 if (!isMenuOpen) {
@@ -250,7 +249,7 @@ export const HomeSection = () => {
                     </div>
                 </header>
 
-                {/* Backdrop — intentionally does NOT close on tap (drag-to-close only) */}
+                {/* Backdrop - intentionally does NOT close on tap (drag-to-close only) */}
                 <div
                     aria-hidden="true"
                     className={`fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 md:hidden ${
@@ -258,7 +257,7 @@ export const HomeSection = () => {
                     }`}
                 />
 
-                {/* Mobile bottom sheet — dismiss only by dragging down */}
+                {/* Mobile bottom sheet - dismiss only by dragging down */}
                 <div
                     role="dialog"
                     aria-modal="true"
@@ -270,7 +269,7 @@ export const HomeSection = () => {
                     style={{ transform: isMenuOpen ? `translateY(${dragY}px)` : 'translateY(110%)' }}
                 >
                     <div className="overflow-hidden rounded-tl-3xl rounded-tr-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl">
-                        {/* Drag handle — the only way to close */}
+                        {/* Drag handle - the only way to close */}
                         <div
                             onPointerDown={handleDragStart}
                             onPointerMove={handleDragMove}
@@ -321,13 +320,13 @@ export const HomeSection = () => {
                     onMouseLeave={() => setIsHoveringHero(false)}
                     className="relative flex min-h-svh flex-col justify-center items-start px-6 md:px-10 bg-zinc-50 dark:bg-black gap-4 md:gap-5 pt-24 md:pt-20 pb-20 md:pb-16 overflow-hidden"
                 >
-                    {/* Background decorations — visible on all screens */}
+                    {/* Background decorations - visible on all screens */}
                     <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-yellow-400/20 blur-3xl dark:bg-yellow-300/10" />
                     <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl dark:bg-yellow-300/[0.07]" />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] [background-size:44px_44px] dark:[background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]" />
                     {/* Ambient snakes wandering the grid */}
                     <GridSnake />
-                    {/* Hover spotlight — golden glow + lit-up grid that follows the cursor */}
+                    {/* Hover spotlight - golden glow + lit-up grid that follows the cursor */}
                     <div
                         ref={hoverFxRef}
                         aria-hidden="true"
@@ -343,18 +342,15 @@ export const HomeSection = () => {
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                         </span>
-                        OPEN TO WORK · 2026
+                        OPEN TO INTERNSHIPS � FREELANCE � COLLABORATION
                     </div>
 
-                    <p className="text-sm md:text-2xl tracking-widest text-amber-600 dark:text-yellow-400 font-mono z-10"><span className="tracking-widest">B.Sc.</span> UNDERGRADUATE · UPSKILLING AT NIAT</p>
+                    <p className="text-sm md:text-2xl tracking-widest text-amber-600 dark:text-yellow-400 font-mono z-10">COMPUTER SCIENCE � DATA SCIENCE &amp; MACHINE LEARNING</p>
                     <h1 className="text-5xl sm:text-6xl md:text-8xl font-bold text-zinc-900 dark:text-white font-mono tracking-tight overflow-hidden z-10">HEMANTH</h1>
-                    <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-zinc-400 dark:text-gray-600 leading-tight z-10">SOLVING PROBLEMS.</h1>
-                    <input
-                        aria-label="Edit portfolio intro"
-                        value={heroIntro}
-                        onChange={(event) => setHeroIntro(event.target.value)}
-                        className="w-full border-b border-zinc-300 bg-transparent pb-2 text-sm font-mono text-zinc-500 outline-none transition-colors placeholder:text-zinc-400 focus:border-yellow-400 dark:border-zinc-800 dark:text-gray-500 dark:focus:border-yellow-300 md:w-[28rem] md:text-base"
-                    />
+                    <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-zinc-400 dark:text-gray-600 leading-tight z-10">BUILDING USEFUL SOFTWARE.</h1>
+                    <p className="max-w-xl border-b border-zinc-300 pb-2 text-sm font-mono leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-gray-400 md:text-base">
+                        Turning ideas into practical full-stack products and AI tools.
+                    </p>
 
                     {/* Tech chips */}
                     <div className="z-10 flex flex-wrap gap-2 font-mono">
@@ -411,3 +407,4 @@ export const HomeSection = () => {
         </>
     )
 }
+

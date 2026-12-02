@@ -43,7 +43,7 @@ export const Contact = () => {
             setName('');
             setEmail('');
             setMessage('');
-            trackContactAction('submitted', email.trim());
+            trackContactAction('submitted');
 
             // Reset success message after 5 seconds
             setTimeout(() => setStatus('idle'), 5000);
@@ -117,9 +117,13 @@ export const Contact = () => {
                     <div className="bg-white dark:bg-zinc-900/20 p-8 md:p-12 rounded-2xl border border-zinc-200 dark:border-zinc-900 shadow-md dark:shadow-2xl">
                         <form className="flex flex-col gap-8" onSubmit={handleSubmit}>
                             <div className="flex flex-col gap-2 group">
-                                <label className="text-zinc-500 dark:text-zinc-600 text-xs font-bold tracking-widest group-focus-within:text-amber-600 dark:group-focus-within:text-yellow-400 transition-colors">NAME</label>
+                                <label htmlFor="contact-name" className="text-zinc-500 dark:text-zinc-600 text-xs font-bold tracking-widest group-focus-within:text-amber-600 dark:group-focus-within:text-yellow-400 transition-colors">NAME</label>
                                 <input 
+                                    id="contact-name"
+                                    name="name"
                                     type="text"
+                                    autoComplete="name"
+                                    required
                                     value={name || ''}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder="Your Name"
@@ -128,9 +132,13 @@ export const Contact = () => {
                             </div>
 
                             <div className="flex flex-col gap-2 group">
-                                <label className="text-zinc-500 dark:text-zinc-600 text-xs font-bold tracking-widest group-focus-within:text-amber-600 dark:group-focus-within:text-yellow-400 transition-colors">EMAIL</label>
+                                <label htmlFor="contact-email" className="text-zinc-500 dark:text-zinc-600 text-xs font-bold tracking-widest group-focus-within:text-amber-600 dark:group-focus-within:text-yellow-400 transition-colors">EMAIL</label>
                                 <input 
+                                    id="contact-email"
+                                    name="email"
                                     type="email"
+                                    autoComplete="email"
+                                    required
                                     value={email || ''}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="Your Email"
@@ -139,9 +147,12 @@ export const Contact = () => {
                             </div>
 
                             <div className="flex flex-col gap-2 group">
-                                <label className="text-zinc-500 dark:text-zinc-600 text-xs font-bold tracking-widest group-focus-within:text-amber-600 dark:group-focus-within:text-yellow-400 transition-colors">MESSAGE</label>
+                                <label htmlFor="contact-message" className="text-zinc-500 dark:text-zinc-600 text-xs font-bold tracking-widest group-focus-within:text-amber-600 dark:group-focus-within:text-yellow-400 transition-colors">MESSAGE</label>
                                 <textarea 
+                                    id="contact-message"
+                                    name="message"
                                     rows={4}
+                                    required
                                     value={message || ''}
                                     onChange={(e) => setMessage(e.target.value)}
                                     placeholder="Tell me about your project..."
@@ -194,3 +205,4 @@ export const Contact = () => {
         </section>
     )
 }
+
