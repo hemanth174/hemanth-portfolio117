@@ -320,7 +320,7 @@ export const SiteChatbot = () => {
       <div className="flex-1 min-w-0">
         <p className="text-sm font-black tracking-wide">HEMANTH&apos;S AI</p>
         <p className="text-[11px] font-semibold opacity-70 flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-green-700 animate-pulse" /> Online � replies instantly
+          <span className="h-1.5 w-1.5 rounded-full bg-green-700 animate-pulse" /> Online | replies instantly
         </p>
       </div>
       {closable && (
