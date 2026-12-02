@@ -48,9 +48,9 @@ export const About = () => {
                             </div>
                             <p className="text-sm font-bold text-zinc-900 dark:text-white">Computer Science</p>
                             <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                                Data Science &amp; Machine Learning specialization � NxtWave Institute of Advanced Technologies
+                                Data Science &amp; Machine Learning specialization | NxtWave Institute of Advanced Technologies
                             </p>
-                            <p className="mt-2 text-[11px] font-bold uppercase tracking-wide text-zinc-500">Hyderabad � Since 2024</p>
+                            <p className="mt-2 text-[11px] font-bold uppercase tracking-wide text-zinc-500">Hyderabad | Since 2024</p>
                         </article>
                         <article className="rounded-xl border border-zinc-200 bg-white/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
                             <div className="mb-2 flex items-center gap-2 text-amber-600 dark:text-yellow-400">
@@ -73,7 +73,7 @@ export const About = () => {
                             className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-700 transition-colors hover:bg-amber-500/20 dark:text-yellow-300"
                         >
                             <MapPin size={14} aria-hidden="true" />
-                            NIAT campus � Open map
+                            NIAT campus | Open map
                         </a>
                         <a
                             href="https://www.google.com/maps/search/?api=1&query=Hyderabad%2C+Telangana%2C+India"

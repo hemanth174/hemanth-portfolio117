@@ -342,10 +342,10 @@ export const HomeSection = () => {
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                         </span>
-                        OPEN TO INTERNSHIPS � FREELANCE � COLLABORATION
+                        OPEN TO INTERNSHIPS | FREELANCE | COLLABORATION
                     </div>
 
-                    <p className="text-sm md:text-2xl tracking-widest text-amber-600 dark:text-yellow-400 font-mono z-10">COMPUTER SCIENCE � DATA SCIENCE &amp; MACHINE LEARNING</p>
+                    <p className="text-sm md:text-2xl tracking-widest text-amber-600 dark:text-yellow-400 font-mono z-10">COMPUTER SCIENCE | DATA SCIENCE &amp; MACHINE LEARNING</p>
                     <h1 className="text-5xl sm:text-6xl md:text-8xl font-bold text-zinc-900 dark:text-white font-mono tracking-tight overflow-hidden z-10">HEMANTH</h1>
                     <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-zinc-400 dark:text-gray-600 leading-tight z-10">BUILDING USEFUL SOFTWARE.</h1>
                     <p className="max-w-xl border-b border-zinc-300 pb-2 text-sm font-mono leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-gray-400 md:text-base">
